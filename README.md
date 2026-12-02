@@ -19,7 +19,60 @@ STEP-4: Arrange the characters of the keyword in sorted order and the correspond
 STEP-5: Read the characters row wise or column wise in the former order to get the cipher text.
 
 # PROGRAM
+```
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char text[100], rail[10][100];
+    int i, j, k, row = 0, dir = 1;
+    int len, rails;
+
+    printf("Enter the plaintext: ");
+    scanf("%s", text);
+
+    printf("Enter the number of rails: ");
+    scanf("%d", &rails);
+
+    len = strlen(text);
+
+    for(i = 0; i < rails; i++)
+        for(j = 0; j < len; j++)
+            rail[i][j] = '\0';
+
+    for(i = 0; i < len; i++)
+    {
+        rail[row][i] = text[i];
+
+        if(row == rails - 1)
+            dir = -1;
+        else if(row == 0)
+            dir = 1;
+
+        row += dir;
+    }
+
+    printf("Ciphertext: ");
+
+    for(i = 0; i < rails; i++)
+    {
+        for(j = 0; j < len; j++)
+        {
+            if(rail[i][j] != '\0')
+                printf("%c", rail[i][j]);
+        }
+    }
+
+    printf("\n");
+
+    return 0;
+}
+
+```
 
 # OUTPUT
+<img width="1498" height="657" alt="Screenshot 2026-11-03 232036" src="https://github.com/user-attachments/assets/2b039b0d-e32f-4387-bf49-1ddcb184eeb9" />
 
 # RESULT
+The Result is verified.
